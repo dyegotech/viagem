@@ -1,0 +1,165 @@
+/* Variáveis para cores */
+:root {
+    --cor-principal: #3498db; /* Azul vibrante */
+    --cor-secundaria: #2c3e50; /* Azul escuro/preto */
+    --cor-fundo: #ecf0f1; /* Cinza claro */
+    --cor-texto: #333;
+    --cor-sucesso: #27ae60; /* Verde */
+    --cor-alerta: #e67e22; /* Laranja */
+    --cor-info: #9b59b6; /* Roxo */
+}
+
+/* Reset básico e tipografia */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.6;
+    padding: 20px;
+}
+
+/* Cabeçalho */
+header {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+header h1 {
+    color: var(--cor-principal);
+    font-size: 2.2em;
+    margin-bottom: 5px;
+}
+
+header p {
+    color: var(--cor-secundaria);
+    font-size: 1.1em;
+}
+
+/* Container Principal do Roteiro */
+.roteiro-container {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* Card de Dia */
+.dia-card {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    border-left: 5px solid var(--cor-principal);
+}
+
+.dia-titulo {
+    color: var(--cor-secundaria);
+    font-size: 1.6em;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+/* Estrutura de Atividade/Passeio */
+.atividade {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px dashed #ddd;
+}
+
+.atividade:last-child {
+    border-bottom: none; /* Remove a linha do último item */
+}
+
+.atividade-info {
+    flex-grow: 1;
+}
+
+.horario {
+    display: block;
+    font-weight: 700;
+    color: var(--cor-principal);
+    font-size: 0.9em;
+    margin-bottom: 5px;
+}
+
+.atividade-info h3 {
+    font-size: 1.1em;
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+/* Destaque (opcional) */
+.atividade.destaque {
+    background-color: #f7f9fc;
+    padding: 15px;
+    margin: 10px -20px; /* Expande o destaque para fora do padding do card */
+    border-left: 5px solid var(--cor-alerta);
+    border-radius: 0 5px 5px 0;
+}
+.atividade.destaque h3 {
+    color: var(--cor-alerta);
+}
+
+
+/* Detalhes (Tags) */
+.atividade-detalhes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-left: 20px;
+}
+
+.tag {
+    font-size: 0.8em;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: 600;
+    white-space: nowrap; /* Evita quebra de linha nas tags */
+}
+
+/* Cores das Tags */
+.estimado {
+    background-color: #e8f6f3;
+    color: var(--cor-sucesso);
+}
+
+.valor {
+    background-color: #fbebeb;
+    color: #e74c3c; /* Vermelho para valor */
+}
+
+.distancia {
+    background-color: #f4f6fb;
+    color: var(--cor-info);
+}
+
+/* Responsividade Básica (para telas menores) */
+@media (max-width: 600px) {
+    .atividade {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .atividade-detalhes {
+        margin-left: 0;
+        margin-top: 5px;
+        justify-content: flex-start;
+    }
+    
+    .dia-titulo {
+        font-size: 1.4em;
+    }
+}
